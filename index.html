@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Panel Bot WA</title>
+</head>
+<body>
+  <h2>Status: <span id="status">offline</span></h2>
+
+  <h3>Kirim Pesan</h3>
+  <input id="number" placeholder="628xxx"><br><br>
+  <input id="msg" placeholder="pesan"><br><br>
+  <button onclick="send()">Kirim</button>
+
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <script>
+    const socket = io("https://ISI_SERVER_KAMU");
+
+    function send() {
+      socket.emit("send", {
+        number: document.getElementById("number").value,
+        message: document.getElementById("msg").value
+      });
+    }
+  </script>
+</body>
+</html>
